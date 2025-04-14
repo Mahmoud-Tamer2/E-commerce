@@ -1,0 +1,48 @@
+@if (deatialsProduct) {
+    <section>
+        <h1 class="text-center text-main my-2">Detials Product</h1>
+        <div class="row align-items-center">
+            <div class="col-md-4">
+                <div>
+                    <!-- <img [src]="deatialsProduct.imageCover" class="w-100" [alt]="deatialsProduct.title"> -->
+                    <owl-carousel-o [options]="customOptionsMaind">
+                     @for (item of deatialsProduct.images; track $index) {
+                            <ng-template carouselSlide >
+                              <!-- Content -->
+                               <div>
+                                <img [src]="item" height="400px" class=".product-img" [alt]="item" >
+                                <!-- <h3 class="h6 text-main">{{cat.name}}</h3> -->
+                               </div>
+                              </ng-template>
+                        }
+                    
+                      </owl-carousel-o>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div>
+                    <h2 class="">{{deatialsProduct.title}}</h2>
+                    <p class="text-muted">{{deatialsProduct.description }}</p>
+                    <h3 class="h6">{{deatialsProduct.category.name}}</h3>
+    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>{{deatialsProduct.price}} EGP</span>
+                        <div>
+                        @for (item of [1,2,3,4,5] .slice(0,deatialsProduct.ratingsAverage); track $index) {
+                            <span><i class="fas fa-star rating-color"></i></span>
+                        }
+                        @if (deatialsProduct.ratingsAverage %1 !==0) {
+                            <i class="fa-solid fa-star-half-stroke rating-color"></i>
+                        }
+                            <span class="text-muted">{{deatialsProduct.ratingsAverage}}</span>
+                        </div>
+                    </div>
+                    <br>
+                    <button class="btn-main w-50" (click)="addtoCart(deatialsProduct.id)">+Add To Cart</button>
+                    <!-- <br> -->
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
