@@ -1,18 +1,15 @@
-<p>brands works!</p>
-
- <p>Total Price {{totalPrice()}}</p>
- <button (click)="changeprice()" class="btn btn-info">Change Price</button>
- <hr>
- <hr> 
- <hr>
- <hr>
- <hr>
- <hr>
- <hr>
-
-<p>Counter:{{counter()}}</p>
-<p>Name:{{username()}}</p>
-
-<button (click)="changeName()" class="btn btn-info">Change Name</button>
-&nbsp;
-<button (click)="changeCounter()" class="btn btn-info">Change Count</button>
+@if (loading) {
+<div class="text-center py-5">
+  <i class="fa-solid fa-spinner fa-spin fa-3x text-main"></i>
+</div>
+}
+<div class="row">
+  @for (item of brands; track $index) {
+  <div class="col-md-3">
+    <div class="card m-3">
+      <img [src]="item.image" />
+      <h4 class="text-center text-success">{{ item.name }}</h4>
+    </div>
+  </div>
+  }
+</div>

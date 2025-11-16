@@ -1,33 +1,35 @@
-import { Component, computed, Signal, signal, WritableSignal } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  OnInit,
+  Signal,
+  signal,
+  WritableSignal,
+} from '@angular/core';
+import { BrandsService } from '../../core/services/brands.service';
 
 @Component({
   selector: 'app-brands',
   standalone: true,
   imports: [],
   templateUrl: './brands.component.html',
-  styleUrl: './brands.component.scss'
+  styleUrl: './brands.component.scss',
 })
-export class BrandsComponent {
- 
-  price:WritableSignal<number>=signal(20)
-  quantity:WritableSignal<number>=signal(10)
-  totalPrice:Signal<number>=computed(()=> this.price() * this.quantity() )
+export class BrandsComponent implements OnInit {
+  private brandServices = inject(BrandsService);
+  brands: any = [];
+  loading: boolean = false;
 
-  changeprice():void{
-    this.price.set(30);
-    console.log(this.price())
+  ngOnInit(): void {
+    this.getBrands();
   }
-
-
-  counter:WritableSignal<number>=signal(0);
-  username:WritableSignal<string>=signal('Mahmoud')
-
-  changeName():void{
-    this.username.set('Ali')
+  getBrands() {
+    this.loading = true;
+    this.brandServices.getBrands().subscribe((res: any) => {
+      // console.log(res);
+      this.brands = res.data;
+      this.loading = false;
+    });
   }
-  changeCounter():void{
-    this.counter.update((value)=> value +1);
-  }
-
-
 }
